@@ -1,0 +1,24 @@
+{
+  "name": "storefront-e2e-bdd",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Cypress + Cucumber BDD suite for an e-commerce storefront, organized by page domain",
+  "scripts": {
+    "cy:open": "cypress open",
+    "test": "cypress run",
+    "test:smoke": "cypress run --env tags=@smoke",
+    "test:regression": "cypress run --env tags=@regression",
+    "test:mobile": "cypress run --env tags=@mobile"
+  },
+  "devDependencies": {
+    "@badeball/cypress-cucumber-preprocessor": "^21.0.0",
+    "@bahmutov/cypress-esbuild-preprocessor": "^2.2.0",
+    "cypress": "^13.13.0",
+    "esbuild": "^0.23.0"
+  },
+  "cypress-cucumber-preprocessor": {
+    "stepDefinitions": "cypress/e2e/step_definitions/**/*.js",
+    "filterSpecs": true,
+    "omitFiltered": true
+  }
+}
