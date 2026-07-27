@@ -1,19 +1,16 @@
 class SearchResultsPage {
   search(term) {
-    // force covers the mobile viewport, where the field sits behind a toggle
-    cy.get("input#search").clear({ force: true }).type(`${term}{enter}`, { force: true });
+    // force covers the mobile viewport, where the field may sit collapsed
+    cy.get('[data-test="search-query"]').clear({ force: true }).type(term, { force: true });
+    cy.get('[data-test="search-submit"]').click({ force: true });
   }
 
   resultCards() {
-    return cy.get(".products.list .product-item");
+    return cy.get('a[data-test^="product-"]');
   }
 
-  emptyMessage() {
-    return cy.get(".message.notice");
-  }
-
-  pageTitle() {
-    return cy.get(".page-title span");
+  resultNames() {
+    return cy.get('[data-test="product-name"]');
   }
 }
 

@@ -1,22 +1,14 @@
 class ProductDetailPage {
   title() {
-    return cy.get(".page-title span");
+    return cy.get('[data-test="product-name"]');
   }
 
   price() {
-    return cy.get('.product-info-price [data-price-type="finalPrice"] .price');
-  }
-
-  availability() {
-    return cy.get(".product-info-stock-sku .stock");
+    return cy.get('[data-test="unit-price"]');
   }
 
   addToCartButton() {
-    return cy.get("#product-addtocart-button");
-  }
-
-  breadcrumbs() {
-    return cy.get(".breadcrumbs li");
+    return cy.get('[data-test="add-to-cart"]');
   }
 }
 

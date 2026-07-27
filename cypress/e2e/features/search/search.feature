@@ -3,21 +3,21 @@ Feature: Catalog search
   and the empty state must be honest.
 
   @smoke
-  Scenario: Searching for an existing product returns results
+  Scenario: Searching for an existing product returns matching results
     Given I am on the homepage
-    When I search for "jacket"
-    Then the search results page shows results for "jacket"
-    And every result card shows a name and a price
+    When I search for "pliers"
+    Then at least 1 search result is shown
+    And the results include a product named "Pliers"
 
   @regression
-  Scenario: Searching for a nonsense term shows the empty state
+  Scenario: Searching for a nonsense term returns no products
     Given I am on the homepage
     When I search for "xyzzyplugh"
-    Then the search empty state is shown
+    Then no search results are shown
 
   @mobile
   Scenario: Search works on a mobile viewport
     Given I am using a mobile viewport
     And I am on the homepage
-    When I search for "jacket"
-    Then the search results page shows results for "jacket"
+    When I search for "pliers"
+    Then at least 1 search result is shown

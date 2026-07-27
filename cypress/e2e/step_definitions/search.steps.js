@@ -5,21 +5,17 @@ When("I search for {string}", (term) => {
   SearchResultsPage.search(term);
 });
 
-Then("the search results page shows results for {string}", (term) => {
-  SearchResultsPage.pageTitle().should("contain.text", term);
-  SearchResultsPage.resultCards().should("have.length.at.least", 1);
+Then("at least {int} search result is shown", (count) => {
+  SearchResultsPage.resultCards().should("have.length.at.least", count);
 });
 
-Then("every result card shows a name and a price", () => {
-  SearchResultsPage.resultCards().each(($card) => {
-    cy.wrap($card).find(".product-item-link").invoke("text").should("match", /\S/);
-    cy.wrap($card).find(".price").should("be.visible");
+Then("the results include a product named {string}", (name) => {
+  SearchResultsPage.resultNames().should(($names) => {
+    const all = [...$names].map((el) => el.innerText.toLowerCase());
+    expect(all.some((n) => n.includes(name.toLowerCase()))).to.equal(true);
   });
 });
 
-Then("the search empty state is shown", () => {
-  SearchResultsPage.emptyMessage().should(
-    "contain.text",
-    "Your search returned no results"
-  );
+Then("no search results are shown", () => {
+  SearchResultsPage.resultCards().should("have.length", 0);
 });

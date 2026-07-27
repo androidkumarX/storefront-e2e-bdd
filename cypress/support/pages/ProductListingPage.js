@@ -1,35 +1,26 @@
 class ProductListingPage {
-  visit(path) {
-    cy.visit(path);
+  visit() {
+    cy.visit("/");
   }
 
   productCards() {
-    return cy.get(".products.list .product-item");
+    return cy.get('a[data-test^="product-"]');
   }
 
   productNames() {
-    return cy.get(".products.list .product-item-link");
+    return cy.get('[data-test="product-name"]');
   }
 
   productPrices() {
-    return cy.get('.products.list [data-price-type="finalPrice"] .price');
+    return cy.get('[data-test="product-price"]');
   }
 
   sorter() {
-    // The toolbar renders twice (top and bottom); sort with the top one
-    return cy.get("#sorter").first();
-  }
-
-  breadcrumbs() {
-    return cy.get(".breadcrumbs li");
-  }
-
-  pageTitle() {
-    return cy.get(".page-title span");
+    return cy.get('[data-test="sort"]');
   }
 
   firstProduct() {
-    return this.productNames().first();
+    return this.productCards().first();
   }
 }
 

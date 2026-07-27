@@ -9,7 +9,9 @@ const {
 
 module.exports = defineConfig({
   e2e: {
-    baseUrl: "https://magento.softwaretestingboard.com",
+    // v4 is a pinned Toolshop release: stable selectors, and it never
+    // receives the rotating bug-hunt builds the bare domain serves
+    baseUrl: "https://v4.practicesoftwaretesting.com",
     specPattern: "cypress/e2e/features/**/*.feature",
     viewportWidth: 1280,
     viewportHeight: 800,
